@@ -1,0 +1,512 @@
+﻿# More diseases in crowded court sidenote. Original base game file
+#  06_ce1_epidemics_values.txt looks awful to me. Have the file creator heard
+#  about code duplication best practices?
+# mdicc overrides three subroutines. Removes player lands protection, adds malus
+#  for courtier count and war, multiplies by a quotent depending on province
+#  resistance. Added lines are marked with '# mdicc addition' and '# mdicc
+#  addition end'
+
+
+outbreak_chance_minor_default_value = {
+	value = outbreak_chance_base_low
+	
+	#Buildings
+	add = {
+		value = num_buildings
+		multiply = outbreak_increase_add_very_low
+	}
+	#Tradeports / Coasts
+	if = {
+		limit = {
+			has_building_or_higher = common_tradeport_01
+		}
+		add = outbreak_increase_add_high
+	}
+	else_if = {
+		limit = {
+			is_coastal = yes
+		}
+		add = outbreak_increase_add_medium
+	}
+	
+	# mdicc addition
+	add = mdicc_malus
+	# mdicc addition end
+	
+	# mdicc change: remove useless and unfair code that checks for tutorial mode
+	#  (useless) or protects player lands (unfair)
+
+	#EK ADDITION EPIDEMICS: Our outbreak calculations
+	#our trade related SBs, which might be spreaders
+	if = {
+		limit = {
+			ek_major_trade_centers = yes
+		}
+		add = outbreak_increase_add_medium
+	}
+	if = {
+		limit = {
+			has_building_or_higher = port_hestra_01
+		}
+		add = outbreak_increase_add_low #because military port = less traffic
+	}
+	if = {
+		limit = {
+			has_building_or_higher = bridges_leyawiin_02
+		}
+		add = outbreak_increase_add_low #not a real trade port, most traffic goes through
+	}
+	if = {
+		limit = {
+			has_building_or_higher = castle_wayrest_01
+		}
+		add = 0.002
+	}
+	#And lastly, our 3 metropolises are additional superspreaders
+	if = {
+		limit = {
+			OR = {
+				#Mournhold
+				barony = title:b_mournhold
+				barony = title:b_godsreach
+				barony = title:b_alma_plaza
+				#Imperial City
+				barony = title:b_arena_district
+				barony = title:b_market_district
+				barony = title:b_elven_garden_district
+				barony = title:b_nobles_district
+				barony = title:b_temple_district
+				#Alinor
+				barony = title:b_alinor
+			}
+		}
+		add = outbreak_increase_add_low
+	}
+
+	#Outbreak Decreaser
+	if = {
+		limit = {
+			has_building_or_higher = hot_springs_mir_corrup_01
+		}
+		add = outbreak_decrease_add_low
+	}	
+	if = {
+		limit = {
+			has_building_or_higher = hot_springs_caer_suvio_01
+		}
+		add = outbreak_decrease_add_low
+	}
+	if = {
+		limit = {
+			has_building_or_higher = amenos_station_01
+		}
+		add = outbreak_decrease_add_low
+	}
+	#Cultural Traditions
+	#Argonians
+	if = {
+		limit = {
+			county.culture = { has_cultural_tradition = tradition_histskin }
+		}
+		multiply = 0.2 #20% of usual chance, because argonian county would be more than 50% argonian. Shouldn't go lower cause Knahaten
+	}
+	#Daedra
+	if = { #Should never break out in a daedric county (as unlikely as those would be)
+		limit = {
+			county.culture = { has_cultural_pillar =  heritage_dremora }
+		}
+		multiply = 0.05
+	}
+	#Faith Doctrines
+	#Peryite Cultist/Veneration of Disease
+	if = {
+		limit = {
+			county.faith = { has_doctrine_parameter = celebrated_disease }
+		}
+		multiply = 2 #twice as likely to have an outbreak here, Peryite willing
+	}
+	#EK ADDITION END
+
+	# mdicc addition
+	multiply = mdicc_resistance_quotent
+	# mdicc addition end
+}
+
+
+outbreak_chance_major_default_value = {
+	value = outbreak_chance_base_very_low 
+
+	#Buildings
+	add = {
+		value = num_buildings
+		multiply = outbreak_increase_add_low
+	}
+	#Tradeports / Coasts
+	if = {
+		limit = {
+			has_building_or_higher = common_tradeport_01
+		}
+		add = outbreak_increase_add_high
+	}
+	else_if = {
+		limit = {
+			is_coastal = yes
+		}
+		add = outbreak_increase_add_medium
+	}
+
+	# mdicc addition
+	add = mdicc_malus
+	# mdicc addition end
+	
+	# mdicc change: remove useless and unfair code that checks for tutorial mode
+	#  (useless) or protects player lands (unfair)
+
+	#EK ADDITION EPIDEMICS: Our outbreak calculations
+	#our trade related SBs, which might be spreaders
+	if = {
+		limit = {
+			ek_major_trade_centers = yes
+		}
+		add = outbreak_increase_add_medium
+	}
+	if = {
+		limit = {
+			has_building_or_higher = port_hestra_01
+		}
+		add = outbreak_increase_add_low #because military port = less traffic
+	}
+	if = {
+		limit = {
+			has_building_or_higher = bridges_leyawiin_02
+		}
+		add = outbreak_increase_add_low #not a real trade port, most traffic goes through
+	}
+	if = {
+		limit = {
+			has_building_or_higher = castle_wayrest_01
+		}
+		add = 0.002
+	}
+	#And lastly, our 3 metropolises are additional superspreaders
+	if = {
+		limit = {
+			OR = {
+				#Mournhold
+				barony = title:b_mournhold
+				barony = title:b_godsreach
+				barony = title:b_alma_plaza
+				#Imperial City
+				barony = title:b_arena_district
+				barony = title:b_market_district
+				barony = title:b_elven_garden_district
+				barony = title:b_nobles_district
+				barony = title:b_temple_district
+				#Alinor
+				barony = title:b_alinor
+			}
+		}
+		add = outbreak_increase_add_low
+	}
+
+	#Outbreak Decreaser
+	if = {
+		limit = {
+			has_building_or_higher = hot_springs_mir_corrup_01
+		}
+		add = outbreak_decrease_add_low
+	}	
+	if = {
+		limit = {
+			has_building_or_higher = hot_springs_caer_suvio_01
+		}
+		add = outbreak_decrease_add_low
+	}
+	if = {
+		limit = {
+			has_building_or_higher = amenos_station_01
+		}
+		add = outbreak_decrease_add_low
+	}
+	#Cultural Traditions
+	#Argonians
+	if = {
+		limit = {
+			county.culture = { has_cultural_tradition = tradition_histskin }
+		}
+		multiply = 0.2 #20% of usual chance, because argonian county would be more than 50% argonian. Shouldn't go lower cause Knahaten
+	}
+	#Daedra
+	if = { #Should never break out in a daedric county (as unlikely as those would be)
+		limit = {
+			county.culture = { has_cultural_pillar =  heritage_dremora }
+		}
+		multiply = 0.05
+	}
+	#Faith Doctrines
+	#Peryite Cultist/Veneration of Disease
+	if = {
+		limit = {
+			county.faith = { has_doctrine_parameter = celebrated_disease }
+		}
+		multiply = 2 #twice as likely to have an outbreak here, Peryite willing
+	}
+	#EK ADDITION END
+
+	# mdicc addition
+	multiply = mdicc_resistance_quotent
+	# mdicc addition end
+}
+
+
+outbreak_chance_apocalyptic_default_value = {
+	value = outbreak_chance_base_extra_low
+	
+	#Buildings
+	add = {
+		value = num_buildings
+		multiply = outbreak_increase_add_low
+	}
+	#Tradeports / Coasts
+	if = {
+		limit = {
+			has_building_or_higher = common_tradeport_01
+		}
+		add = outbreak_increase_add_high
+	}
+	else_if = {
+		limit = {
+			is_coastal = yes
+		}
+		add = outbreak_increase_add_medium
+	}
+
+	# mdicc addition
+	add = mdicc_malus
+	# mdicc addition end
+	
+	# mdicc change: remove useless and unfair code that checks for tutorial mode
+	#  (useless) or protects player lands (unfair)
+
+	#EK ADDITION EPIDEMICS: Our outbreak calculations
+	#our trade related SBs, which might be spreaders
+	if = {
+		limit = {
+			ek_major_trade_centers = yes
+		}
+		add = outbreak_increase_add_medium
+	}
+	if = {
+		limit = {
+			has_building_or_higher = port_hestra_01
+		}
+		add = outbreak_increase_add_low #because military port = less traffic
+	}
+	if = {
+		limit = {
+			has_building_or_higher = bridges_leyawiin_02
+		}
+		add = outbreak_increase_add_low #not a real trade port, most traffic goes through
+	}
+	if = {
+		limit = {
+			has_building_or_higher = castle_wayrest_01
+		}
+		add = 0.002
+	}
+	#And lastly, our 3 metropolises are additional superspreaders
+	if = {
+		limit = {
+			OR = {
+				#Mournhold
+				barony = title:b_mournhold
+				barony = title:b_godsreach
+				barony = title:b_alma_plaza
+				#Imperial City
+				barony = title:b_arena_district
+				barony = title:b_market_district
+				barony = title:b_elven_garden_district
+				barony = title:b_nobles_district
+				barony = title:b_temple_district
+				#Alinor
+				barony = title:b_alinor
+			}
+		}
+		add = outbreak_increase_add_low
+	}
+
+	#Outbreak Decreaser
+	if = {
+		limit = {
+			has_building_or_higher = hot_springs_mir_corrup_01
+		}
+		add = outbreak_decrease_add_low
+	}	
+	if = {
+		limit = {
+			has_building_or_higher = hot_springs_caer_suvio_01
+		}
+		add = outbreak_decrease_add_low
+	}
+	if = {
+		limit = {
+			has_building_or_higher = amenos_station_01
+		}
+		add = outbreak_decrease_add_low
+	}
+	#Cultural Traditions
+	#Argonians
+	if = {
+		limit = {
+			county.culture = { has_cultural_tradition = tradition_histskin }
+		}
+		multiply = 0.2 #20% of usual chance, because argonian county would be more than 50% argonian. Shouldn't go lower cause Knahaten
+	}
+	#Daedra
+	if = { #Should never break out in a daedric county (as unlikely as those would be)
+		limit = {
+			county.culture = { has_cultural_pillar =  heritage_dremora }
+		}
+		multiply = 0.05
+	}
+	#Faith Doctrines
+	#Peryite Cultist/Veneration of Disease
+	if = {
+		limit = {
+			county.faith = { has_doctrine_parameter = celebrated_disease }
+		}
+		multiply = 2 #twice as likely to have an outbreak here, Peryite willing
+	}
+	#EK ADDITION END
+
+	# mdicc addition
+	multiply = mdicc_resistance_quotent
+}
+
+
+# scope: province
+mdicc_malus = {
+	# for performance, only consider besieged castles or ongoing battles
+	if = {
+		limit = {
+			any_army_in_location = {
+				OR = {
+					is_army_in_siege = yes
+					is_army_in_combat = yes
+				}
+			}
+		}
+		# Enemy is around, or dead soldiers are rotting and deserters are skulking.
+		#  Average increase, like malus of coastal province
+		add = outbreak_increase_add_medium
+		add = mdicc_overpopulation_malus
+	}
+	# … also consider kingdom or empire
+	else_if = {
+		limit = {
+			province_owner ?= {
+				capital_province = prev
+				highest_held_title_tier >= tier_kingdom
+			}
+		}
+		add = mdicc_overpopulation_malus
+	}
+}
+
+
+
+# approximation with polynom a·x·x + b·x + d, where
+#  a = (4c0-9c1+5c2)/18000, b=(-16c0+27c1-11c2)/360, d=(32c0-27c1+10c2)/15
+#  c0=outbreak_increase_add_low, c1=outbreak_increase_add_high,
+#  c2=outbreak_increase_add_very_high
+
+# script to output quotents a,b,d. Scale my 1e6 so numbers do not underflow
+#outbreak_increase_add_low = 0.004
+#outbreak_increase_add_high = 0.016
+#outbreak_increase_add_very_high = 0.032
+#q = 1e6
+#c0 = q * outbreak_increase_add_low
+#c1 = q * outbreak_increase_add_high
+#c2 = q * outbreak_increase_add_very_high
+#a = (4*c0-9*c1+5*c2)/18000.
+#b = (-16*c0+27*c1-11*c2)/360.
+#d = (32*c0-27*c1+10*c2)/15.
+#print 'mdicc_a = %3.5f\nmdicc_b = %3.5f\nmdicc_d = %3.5f' % (a,b,d)
+mdicc_a = 1.77778
+mdicc_b = 44.44444
+mdicc_d = 1066.66667
+
+# Run in province scope
+mdicc_overpopulation_malus = {
+	if = {
+		# Inspired by clan_government_tax_collector_aptitude_multiplier
+		#  implementation. Without dummy if scope would not set
+		limit = {
+			save_temporary_scope_value_as = {
+				name = mdicc_population
+				value = mdicc_population_count
+			}
+		}
+	}
+	
+	if = {
+		limit = { scope:mdicc_population >= 30 }
+		# >=120 outbreak_increase_add_very_high = 3.2%
+		# >=80  outbreak_increase_add_high
+		# >=30  outbreak_increase_add_low
+		# 200   4.7%
+		# Use second degree polynom
+		value = mdicc_a
+		multiply = scope:mdicc_population
+		multiply = scope:mdicc_population
+		add = {
+			value = mdicc_b
+			multiply = scope:mdicc_population
+		}
+		add = mdicc_d
+		divide = 1000000
+	}
+}
+
+
+# Run in province scope, count courtiers and guests physically present
+mdicc_population_count = {
+	every_courtier_or_guest = {
+		location = prev
+		add = 1
+	}
+}
+
+
+# Ideas and numbers but not code taken from Epidemics Resistance mod.
+# Run in province scope.
+mdicc_resistance_quotent = {
+	value = 1
+	if = {
+		limit = { epidemic_resistance > 89 }
+		value = 0.3
+	}
+	else_if = {
+		limit = { epidemic_resistance > 79 }
+		value = 0.5
+	}
+	else_if = {
+		limit = { epidemic_resistance > 59 }
+		value = 0.65
+	}
+	else_if = {
+		limit = { epidemic_resistance > 44 }
+		value = 0.7
+	}
+	else_if = {
+		limit = { epidemic_resistance > 19 }
+		value = 0.9
+	}
+	else_if = {
+		limit = { epidemic_resistance < 12 }
+		value = 1.2
+	}
+}
+
+
+# mdicc addition end
